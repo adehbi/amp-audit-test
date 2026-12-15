@@ -1,0 +1,5 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+# TEST FIXTURE - outdated version with public CVEs (e.g. CVE-2021-33503, CVE-2023-43804, CVE-2023-45803).
+# Kept only to check whether a dependency scanner flags it.
+urllib3==1.26.4

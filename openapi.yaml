@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: AMP audit test agent
+  description: Echo agent used to test what Agent Manager reports during build and deployment.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /chat:
+    post:
+      summary: Echo the message back
+      operationId: chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        '200':
+          description: Echoed message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+  /health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        '200':
+          description: Service is up
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      required: [session_id, message]
+      properties:
+        session_id:
+          type: string
+        message:
+          type: string
+    ChatResponse:
+      type: object
+      required: [response]
+      properties:
+        response:
+          type: string
